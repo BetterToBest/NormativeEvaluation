@@ -67,37 +67,12 @@ request. Ask nothing the repository answers. Where the opening message carries d
 
 ## The ledger
 
-NEEC is one of several projects in a shared Project ledger, an artifact (https://claude.ai/artifact/F1hceP6XEfPQ1pf6Sw1Ki8,
-`ArtifactData` collection `projects`, doc `neec`; this replaced the project's own ledger at
-`claude.ai/artifact/KMdxWQ5KAefQVFxQA236pV`, decision 69.3). Read only this one document (about 20 KB): never the
-`archive/neec/items/` collection whole, and never another project's doc. Items carry three kinds of ID, each with its
-own counter in the doc's `seq` field: `S<n>` a step, `D<n>` a decision, `I<n>` an issue (something broken or at risk,
-not a choice). A step, decision or issue that needs the owner's attention goes in the doc in the same session that
-finds it.
+NEEC is one project (`neec`) in the Better To Best research ledger, an artifact (https://claude.ai/artifact/WzeHQJWsPmY1yksiwPkvHF, slug `f2e56472-03b6-43d0-9219-60e53cc4703a`), rebuilt Dec 18, 2026 with open work only. It replaced the earlier shared ledger (F1hceP6XEfPQ1pf6Sw1Ki8, archived in BetterToBest/research-update `archive/ledger-2026-12-18/`); the old ledger's decisions and their numbering stay in `STATE.md` and the handoffs. Its NEEC step IDs are kept: a step you call N-S70 is `S70` in the `neec` project. Read only what the session needs (`db_get` on `neec-items/S70`, and `neec-meta/state`); never the whole store.
 
-- **A step** (`steps`): `{id, phase, t: "<short title>", d: "<model and effort, then what to do, then why>", s: "todo"
-  | "doing" | "blocked" | "done" | "dropped", links: [{r: "after"|"alters"|"addresses"|"resolves"|"blocks", to: "<ID>"}]}`.
-  Set `s` as the session's work moves; `doing`→`done` or `dropped` moves it to the archive (below) with `doneAt` set.
-- **A decision** (`decisions`): `{id, q: "<plain question>", opts: [default first, then alternatives], def: "<default
-  option>", sel: "<selected option>", conf: false, why: "<one plain sentence> Full reasoning: <file>, section <n>."}`.
-  Until the owner confirms it (`conf: true`, which the owner sets from the ledger's page; a session never sets `conf`),
-  work goes ahead on `sel` (the default unless the owner changed it), except a decision the owner has paused.
-- **An issue** (`issues`): `{id, title, items: [{t: "<sub-item>", d: false}], gh: "<GitHub issue number, if any>"}`.
-  A session ticks an item's `d` as it is addressed; the issue is ready to confirm resolved once every item is.
-
-Per item added or changed: write it into the doc (`steps`, `decisions` or `issues`), link it (`links`, the `r`
-relations above) to the step or issue it bears on, and add one line to `log` (`{t: <ms epoch>, m: "<what changed>"}`,
-kept to 15 lines, oldest dropped). Update `next` (the ids the next session should read first) and `left` (what holds
-now, under 700 characters) before ending the session. A decision or issue a session resolves or confirms is never
-marked so by the session itself (`conf` is the owner's field); a finished step (`done` or `dropped`) does move to the
-archive, in the same write.
-
-Write with `ArtifactData` (action `batch`, `if_version` pinned to the version just read from `get`); a step, decision
-or issue that is finished moves from the project doc's array into `archive/neec/items/<id>` (its own document) in the
-same batch. Where the artifact tools are unavailable, put the ready-to-apply entries in the handoff under "Ledger
-entries" and say so in the pull request; the next session with the tools applies them first. The owner's answers are
-read back from the ledger at the start of each session (`sel`, `conf` on open decisions; ticked items on open issues)
-and recorded as numbered decisions (Start, step 5).
+- Items: `neec-items/<id>` with `kind` (step, decision, issue), `status`, `owner`, `model`, `effort`, `links`; a decision has `options`, `defaultIndex` and `choice` (null until the owner answers; a session never sets `choice`). Work goes ahead on the default until the owner answers.
+- A step, decision or issue that needs the owner goes in the same session that finds it. A finished step is set to `status: "done"` with `closed`.
+- Write with `db_write`, `ifVersion` pinned to the version just read. Where the artifact tools are unavailable, put a ledger-sync block in the handoff under "Ledger entries" (format: research-update `.claude/skills/end-session/SKILL.md`) and say so in the pull request; the next session with the tools applies it first.
+- At the end of a session set `neec-meta/state`: `next` (step, model, effort, why) and `handoff` (what holds now, under 700 characters).
 
 ## Standards
 
