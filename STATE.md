@@ -1,5 +1,8 @@
 # NEEC state
 
+> **Ledger (Dec 18, 2026):** the project ledger was rebuilt with open work only: https://claude.ai/artifact/WzeHQJWsPmY1yksiwPkvHF, project `neec`. Earlier mentions of ledger F1hceP6XEfPQ1pf6Sw1Ki8 below are history; its export is in BetterToBest/research-update `archive/ledger-2026-12-18/`. NEEC is paused until the Hub hand back.
+
+
 **Next session (85, the Paper's disclosures and the limits page): Opus 5.5 at high** (ledger S42, then S44). Reason: both
 are judgment prose on settled scores, as S41 was; nothing contested remains to read, so high, not xhigh. First step: read
 `NEEC_OwnerItems_s84.md` (sections 1 and 5: the standing with and without every owner decision) and the Report draft's
