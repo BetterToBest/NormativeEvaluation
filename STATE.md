@@ -3,9 +3,10 @@
 > **Ledger (Dec 18, 2026):** the project ledger was rebuilt with open work only: https://claude.ai/artifact/WzeHQJWsPmY1yksiwPkvHF, project `neec`. Earlier mentions of ledger F1hceP6XEfPQ1pf6Sw1Ki8 below are history; its export is in BetterToBest/research-update `archive/ledger-2026-12-18/`. NEEC is paused until the Hub hand back.
 
 
-**Next session (86, the Report's front matter and Part II, S73): Opus 5.5 at high.** Reason: comparative prose on the settled
-standing and the four weighting states; no contested readings. Then S43 (landing) and S49 (the PDF). S42 (the Paper's
-disclosures) and v2.1 wait on the owner's scope (Session 85 did the work outside CCO and OEIAS). Send `Continue NEEC.`
+**Next session (87, S43 landing, then S49 the PDF): Sonnet 5.5 at medium.** Reason: mechanical (I13's template fields by generator,
+the site's provisional notice removed, rebuild). S42 (the Paper's disclosures) and v2.1 wait on the owner's scope. Send `Continue NEEC.`
+
+**Session 86 did S73:** the Report's front matter and Part II (`NEEC_Report_v2_0_Front_Matter.md`, `NEEC_Report_v2_0_Part_II.md`); no score changed.
 
 **Session 85 (2026-12-20) did S44:** the site's Limits page (`limits.html`), stating ledger I12 items 2 and 3 and open items (a) to (e).
 No score changed. The outside review's result files survive in `outside_review_r1/results/`.
