@@ -351,14 +351,14 @@ run_all_checks.py -- 148 reproducibility checks
           stderr == (empty) (md5 d41d8cd9)
 
 [93] PASS  build_site.py --check: the public site docs/ equals what build_site.py generates from criteria.json, the corpus, the record, Paper v1.4, the A.4 weighting script, the WJP extract, the issue forms and site/ (decision 49.7)
-          site matches its sources: 77 files, scores published
-          stdout == build_site_check_output.txt (md5 fe5f3068)
+          site matches its sources: 78 files, scores published
+          stdout == build_site_check_output.txt (md5 74d8489e)
           stderr == (empty) (md5 d41d8cd9)
 
 [94] PASS  build_site.py --check rejects a docs/ whose home page is replaced by another page (negative control; exit 1 expected)
           exit status 1, as expected
-          site differs from its sources: 1 of 77 files (index.html); run python3 build_site.py
-          stdout == build_site_check_negative_output.txt (md5 119a10e0)
+          site differs from its sources: 1 of 78 files (index.html); run python3 build_site.py
+          stdout == build_site_check_negative_output.txt (md5 b2e1e17b)
           stderr == (empty) (md5 d41d8cd9)
 
 [95] PASS  rescoring_s49.py: rescoring pass part (b), eighth group, the 9 units of C4.3 and C4.5 on the v2.0 clauses, CCO-PTF-CIP-SZH's C4.3 re-checked as class M, and part (a)'s 3 units of C4.5 re-read (D28); Nordic Social Democracy's C4.3 from Eurostat; consequences with parts (a) to (b7) and 48.3, and the score ledger; no corpus file changed

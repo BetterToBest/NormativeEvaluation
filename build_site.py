@@ -1338,7 +1338,7 @@ def machine_files(S):
 
 - [Findings]({S.base}findings.html), [systems]({S.base}systems/index.html) and [criteria]({S.base}criteria/index.html)
 - [Thresholds]({S.base}thresholds.html): the judgment calls, their recorded alternatives and what each changes
-- [Method]({S.base}method.html) and [Replicate]({S.base}replicate.html)
+- [Method]({S.base}method.html), [Limits]({S.base}limits.html) and [Replicate]({S.base}replicate.html)
 
 ## Optional
 
@@ -1392,6 +1392,7 @@ def build(out, preview=False):
                 n_criteria=n, protocol=S.blob(M["cfg"]["sources"]["protocol"]), record=S.blob(M["cfg"]["sources"]["record"]),
                 repo=S.repo, releases=f"{S.repo}/releases", paper=S.blob(M["cfg"]["sources"]["paper"]),
                 replication_record=S.blob(M["cfg"]["sources"]["replication_record"]), hub=c["hub"])
+    page_simple(S, "limits", "limits", "Limits", "What NEEC's scores do not show: close calls, class readings, evidence out of reach and the limits of the outside review.")
     page_simple(S, "contribute", "contribute", "Contribute", "Report an error, add evidence, push back on a threshold, or propose a system or a criterion.",
                 issue_score=S.issue("score"), issue_evidence=S.issue("evidence"), issue_pushback=S.issue("pushback"),
                 issue_ai=S.issue("ai"), issue_system=S.issue("system"), issue_criterion=S.issue("criterion"),
