@@ -14,7 +14,7 @@
 
 - [Findings](https://bettertobest.github.io/NormativeEvaluation/findings.html), [systems](https://bettertobest.github.io/NormativeEvaluation/systems/index.html) and [criteria](https://bettertobest.github.io/NormativeEvaluation/criteria/index.html)
 - [Thresholds](https://bettertobest.github.io/NormativeEvaluation/thresholds.html): the judgment calls, their recorded alternatives and what each changes
-- [Method](https://bettertobest.github.io/NormativeEvaluation/method.html) and [Replicate](https://bettertobest.github.io/NormativeEvaluation/replicate.html)
+- [Method](https://bettertobest.github.io/NormativeEvaluation/method.html), [Limits](https://bettertobest.github.io/NormativeEvaluation/limits.html) and [Replicate](https://bettertobest.github.io/NormativeEvaluation/replicate.html)
 
 ## Optional
 

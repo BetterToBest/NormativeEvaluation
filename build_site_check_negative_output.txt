@@ -1,1 +1,1 @@
-site differs from its sources: 1 of 77 files (index.html); run python3 build_site.py
+site differs from its sources: 1 of 78 files (index.html); run python3 build_site.py

@@ -197,6 +197,11 @@
       "href": "thresholds.html"
     },
     {
+      "id": "limits",
+      "label": "Limits",
+      "href": "limits.html"
+    },
+    {
       "id": "method",
       "label": "Method",
       "href": "method.html"
