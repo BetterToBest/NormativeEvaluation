@@ -27,6 +27,7 @@ Prints file names only. Deterministic.
 """
 import csv
 import importlib.util
+import re
 import io
 import json
 import os
@@ -66,7 +67,30 @@ def load(name, path):
     spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, path))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
+    fill_template_fields(mod)
     return mod
+
+
+def fill_template_fields(mod):
+    """Ledger I13 (decision 84.10): the readings of Sessions 48 to 50 carry template fields ("{LAST}", "{RATIO}", ...) that
+    their `main()` fills in their own records only. Run that `main()` once, silently, so every consumer sees the filled text.
+    A module whose UNITS carry no such field is left alone."""
+    units = getattr(mod, "UNITS", None)
+    if not units or not callable(getattr(mod, "main", None)):
+        return
+    if not any(re.search(r"\{[A-Z]+\}", c[1]) for r in units.values() for c in r.get("clauses", ())):
+        return
+    import contextlib
+    import io
+    with contextlib.redirect_stdout(io.StringIO()):
+        try:
+            mod.main()
+        except SystemExit as e:
+            if e.code not in (0, None):
+                raise
+    left = [(k, i) for k, r in units.items() for i, c in enumerate(r["clauses"]) if re.search(r"\{[A-Z]+\}", c[1])]
+    if left:
+        sys.exit(f"ERROR: {mod.__name__}: unfilled template fields remain in {left}")
 
 
 def f1(x):
