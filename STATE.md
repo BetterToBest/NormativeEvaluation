@@ -3,8 +3,11 @@
 > **Ledger (Dec 18, 2026):** the project ledger was rebuilt with open work only: https://claude.ai/artifact/WzeHQJWsPmY1yksiwPkvHF, project `neec`. Earlier mentions of ledger F1hceP6XEfPQ1pf6Sw1Ki8 below are history; its export is in BetterToBest/research-update `archive/ledger-2026-12-18/`. NEEC is paused until the Hub hand back.
 
 
-**Next session (87, S43 landing, then S49 the PDF): Sonnet 5.5 at medium.** Reason: mechanical (I13's template fields by generator,
-the site's provisional notice removed, rebuild). S42 (the Paper's disclosures) and v2.1 wait on the owner's scope. Send `Continue NEEC.`
+**Next session (88, S42 the Paper's disclosures): Opus 5.5 at high**, when the owner lifts the CCO and OEIAS hold; v2.1 with OEIAS after it.
+Reason: judgment prose. Nothing else in the plan remains except the owner's review of the Report drafts. Send `Continue NEEC.`
+
+**Session 87 did S43 and S49:** I13's template fields filled by generator (`pass_common.fill_template_fields`), the site's notice reworded
+(not removed; the Paper is unwritten), a draft Report PDF made (not committed).
 
 **Session 86 did S73:** the Report's front matter and Part II (`NEEC_Report_v2_0_Front_Matter.md`, `NEEC_Report_v2_0_Part_II.md`); no score changed.
 

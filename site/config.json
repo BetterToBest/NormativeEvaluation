@@ -20,7 +20,7 @@
   },
   "scores": {
     "publish": true,
-    "provisional_note": "Provisional scores. These version 2.0 scores come from a rescoring pass still in progress: Report v2.0 and Paper v2.0 are not yet written, and some readings are open to challenge (see the Contribute page). Totals may change before release.",
+    "provisional_note": "Version 2.0 scores are frozen at the s84 state. The Report is in draft and the Paper v2.0 is not yet written; some readings are open to challenge (see the Limits and Contribute pages).",
     "release": "2.0",
     "corpus": "neec_corpus_v2.json",
     "csv": "neec_scores_v2.csv",

@@ -3720,10 +3720,7 @@ enterprises, and no regulatory agency existed until 1988). Nordic Social Democra
 to 0.99 against the bar of 0.77) and the second is not shown: the law in force makes polluters liable, but no claim decided
 and paid within the window is named for any of the four. Every other entry scores 0.5: none shows all three clauses.
 
-**What the domain does not show.** Three of Nordic Social Democracy's readings carry unfilled template fields from the
-pass's scripts of Sessions 48 to 50 (C4.3 and C4.4 here, C5.4 in Domain 5: braced names such as "{LAST}" or "{RATIO}" where the
-scripts' computed figures belong; the scripts fill them in their own records, but the stored units keep the template). The
-statuses and the scores are unaffected; the readings are listed for correction (ledger I13).
+**A correction made in Session 86.** Three of Nordic Social Democracy's readings (C4.3 and C4.4 here, C5.4 in Domain 5) had carried unfilled template fields ("{LAST}", "{RATIO}" and others) from the pass's scripts of Sessions 48 to 50. The scripts' own computed figures now fill them wherever the readings are used, so the scorecards below and `evidence/nsd.md` show the figures. The statuses and the scores were unaffected (ledger I13).
 
 <!-- generated:D4 -->
 ### C4.1 Intergenerational Justice
@@ -4165,8 +4162,8 @@ Read in part (b8) (Session 49).
 
 **Nordic Social Democracy: 0.5** (v1 1.0, down). [Evidence](evidence/nsd.md#c4-3)
 
-1. *Disparity reduction ≥5 percentage points every 5 years*: short. the entry's own text names immigrant and minority communities, so immigrant background is a declared axis, read by country of birth and by citizenship (non-EU against natives or nationals); in each of the four countries a gap above 20% falls by less than 5 points in five years on both measures: {ROWS} (three-year means, 2023-2025 against 2018-2020; the trend is the least-squares fit over the ten editions, per five years) (reading 3.4)
-2. *convergence trajectory toward <20% disparities within 30 years*: not shown. the audited phrase, the strongest performance on gender equity globally, claims the gender axis, not the immigrant axis the entry's text declares; on the ten-edition trends the immigrant-axis gaps above 20% reach 20% by {LAST} except Denmark's by citizenship, whose trend rises ({DKTREND} points per five years) although its three-year mean fell; series this noisy do not establish a convergence trajectory (reading 3.4)
+1. *Disparity reduction ≥5 percentage points every 5 years*: short. the entry's own text names immigrant and minority communities, so immigrant background is a declared axis, read by country of birth and by citizenship (non-EU against natives or nationals); in each of the four countries a gap above 20% falls by less than 5 points in five years on both measures: Denmark by citizenship, 20.5% against 24.7% (-4.2), trend +0.9; Finland by citizenship, 21.7% against 25.2% (-3.5), trend -3.4; Sweden by country of birth, 27.4% against 31.6% (-4.2), trend -2.4; Norway by citizenship, 25.5% against 27.0% (-1.4), trend -3.1 (three-year means, 2023-2025 against 2018-2020; the trend is the least-squares fit over the ten editions, per five years) (reading 3.4)
+2. *convergence trajectory toward <20% disparities within 30 years*: not shown. the audited phrase, the strongest performance on gender equity globally, claims the gender axis, not the immigrant axis the entry's text declares; on the ten-edition trends the immigrant-axis gaps above 20% reach 20% by 2040 except Denmark's by citizenship, whose trend rises (+0.9 points per five years) although its three-year mean fell; series this noisy do not establish a convergence trajectory (reading 3.4)
 
 Read in part (b8) (Session 49).
 
@@ -4358,7 +4355,7 @@ Read in decision 48.3 (Session 48).
 
 **Nordic Social Democracy: 0.5** (v1 1.0, down). [Evidence](evidence/nsd.md#c4-4)
 
-1. *Democratic accountability for ≥80% of major decisions*: short. V-Dem's Regimes of the World classes Denmark, Finland, Norway and Sweden as liberal democracies, so their public sectors count; on the most generous count (all of general government, every central-government state-owned enterprise, the self-employed, and every cooperative, mutual, association and foundation) the share of employment in organizations whose decisions answer to those they affect is at most {DK} in Denmark, {FI} in Finland and {SE} in Sweden, and {NO} in Norway before its social economy, which would have to employ {NOGAP} of workers, {RATIO} times the highest share in the EU-28 ({SEMAX}); the rest work in companies whose boards shareholders elect, employees electing a minority (Sweden two or three members, a quarter to a third of the board; Norway and Denmark a third; Finland as agreed, in companies of 150 or more); short of 80% in each, by at least {GAP} points (decision 48.3(d))
+1. *Democratic accountability for ≥80% of major decisions*: short. V-Dem's Regimes of the World classes Denmark, Finland, Norway and Sweden as liberal democracies, so their public sectors count; on the most generous count (all of general government, every central-government state-owned enterprise, the self-employed, and every cooperative, mutual, association and foundation) the share of employment in organizations whose decisions answer to those they affect is at most 44.2% in Denmark, 48.6% in Finland and 44.8% in Sweden, and 44.1% in Norway before its social economy, which would have to employ 35.9% of workers, 3.6 times the highest share in the EU-28 (Luxembourg's 9.9%); the rest work in companies whose boards shareholders elect, employees electing a minority (Sweden two or three members, a quarter to a third of the board; Norway and Denmark a third; Finland as agreed, in companies of 150 or more); short of 80% in each, by at least 31 points (decision 48.3(d))
 2. *removal/replacement mechanisms functional*: cleared. parliamentary removal functions: Sweden's prime minister lost a confidence vote on 21 June 2021, as part (a) found
 
 Read in decision 48.3 (Session 48).
@@ -5623,7 +5620,7 @@ Read in part (b9) (Session 50).
 **Nordic Social Democracy: 1.0** (v1 1.0). [Evidence](evidence/nsd.md#c5-4)
 
 1. *≥60% support across political spectrum*: cleared. High public satisfaction (70-85%)
-2. *≥65% opposition to repeal*: cleared. in the ISSP's 2016 Role of Government module, {SPEND} of those answering in each of the four countries wanted government spending on health, and on old age pensions, kept at its level or raised, and {RESP} held that health care for the sick and a decent standard of living for the old should be the government's responsibility; wanting the system's core provision kept or raised opposes its repeal a fortiori (reading 3.5)
+2. *≥65% opposition to repeal*: cleared. in the ISSP's 2016 Role of Government module, 95.0 to 99.3% of those answering in each of the four countries wanted government spending on health, and on old age pensions, kept at its level or raised, and 95.5 to 99.7% held that health care for the sick and a decent standard of living for the old should be the government's responsibility; wanting the system's core provision kept or raised opposes its repeal a fortiori (reading 3.5)
 3. *survival probability ≥80% across administration changes*: cleared. the configuration's universal social insurance and public services have been kept through every change of government since they were built, including centre-right governments in all four countries: Sweden 1976-1982, 1991-1994, 2006-2014 and from 2022; Denmark 1982-1993, 2001-2011 and 2015-2019; Norway 1981-1986, 1989-1990, 1997-2000, 2001-2005 and 2013-2021; Finland 1991-1995, 2015-2019 and from 2023 (reading 3.5)
 
 Read in part (b9) (Session 50).
