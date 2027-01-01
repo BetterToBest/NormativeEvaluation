@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-build_readme.py -- Session 34 (provisional-totals paragraph revised in Session 36)
+build_readme.py -- Session 34 (moved to the v2.0 scores in Session 88)
 =================================================================================
 Writes README.md, the repository's landing page, from the canonical data. The
 score table, the tier counts, the corpus size, the example of a higher total in
 a lower tier, and the number of reproducibility checks are computed here from
-neec_scores.csv and run_all_checks.py, never typed in, and run_all_checks.py
+neec_scores_v2.csv and run_all_checks.py, never typed in, and run_all_checks.py
 regenerates README.md and compares it byte for byte with the committed copy
 (the protocol's version and review status are read from SCORING_PROTOCOL.md's header),
 so the landing page cannot drift from the data. The prose is fixed text below;
@@ -27,14 +27,14 @@ def tier(fails):
     return TIERS[0] if fails < 3 else (TIERS[1] if fails <= 5 else TIERS[2])
 
 
-with open(os.path.join(HERE, "neec_scores.csv"), newline="", encoding="utf-8") as f:
+with open(os.path.join(HERE, "neec_scores_v2.csv"), newline="", encoding="utf-8") as f:
     ROWS = list(csv.DictReader(f))
 for r in ROWS:
     r["total"] = float(r["total_score"])
     r["fails"] = int(r["failures"])
-    assert r["criteria_count"] == "26", r["system"]
+    assert r["criteria_count"] == "29", r["system"]
     assert r["adequacy_tier"] == tier(r["fails"]), r["system"]
-    assert r["total_percent"] == f"{round(r['total'] / 26 * 100)}%", r["system"]
+    assert r["total_percent"] == f"{int(r['total'] / 29 * 100 + 0.5)}%", r["system"]
 
 spec = importlib.util.spec_from_file_location("harness", os.path.join(HERE, "run_all_checks.py"))
 harness = importlib.util.module_from_spec(spec)
@@ -51,9 +51,6 @@ PROTOCOL_STATUS = (", owner review pending" if "review of the whole text is pend
 with open(os.path.join(HERE, "criteria.json"), encoding="utf-8") as f:
     CRIT = json.load(f)
 NC = CRIT["structure"]["criteria"]
-NEWC = [c["name"] for c in CRIT["criteria"] if c.get("revision", {}).get("cls") == "N"]
-N_RESTATED = "zero one two three four five six seven eight nine ten".split()[
-    sum(c.get("revision", {}).get("cls") == "M" for c in CRIT["criteria"])]
 N = len(ROWS)
 COUNTS = {t: sum(r["adequacy_tier"] == t for r in ROWS) for t in TIERS}
 ranked = sorted(ROWS, key=lambda r: -r["total"])  # stable: ties keep the CSV's order
@@ -67,7 +64,7 @@ pairs = [(TIERS.index(a["adequacy_tier"]) - TIERS.index(b["adequacy_tier"]), a["
          and TIERS.index(a["adequacy_tier"]) > TIERS.index(b["adequacy_tier"])]
 gap, _, HI, LO = max(pairs, key=lambda p: (p[0], p[1]))
 TOP = ranked[0]
-assert TOP["system"] == "CCO-PTF-CIP-SZH" and ranked[1]["total"] < TOP["total"]
+assert TOP["system"] == "CCO-PTF-PTH-SZH-CIP" and ranked[1]["total"] < TOP["total"]
 
 
 def fmt(x):
@@ -81,7 +78,7 @@ def short(name):
 WORDS = {1: "one", 2: "two"}
 
 
-table = ["| Rank | System | Score (of 26) | Percent | Structural failures | Adequacy tier |",
+table = ["| Rank | System | Score (of 29) | Percent | Structural failures | Adequacy tier |",
          "|---:|---|---:|---:|---:|---|"]
 for r in ranked:
     table.append(f"| {r['rank']}{'=' if r['tied'] else ''} | {r['system']} | {fmt(r['total'])} | "
@@ -93,23 +90,22 @@ TEXT = f"""# NEEC: Normative Economic Evaluation Criteria
 
 NEEC compares economic systems on one fixed set of normative criteria, so that systems as different as
 Nordic social democracy, Georgism and state capitalism can be set side by side, with every score traceable
-to stated evidence. Version 2 scores **{N} systems** on **26 criteria** in five domains: Material Security,
+to stated evidence. Version 2 scores **{N} systems** on **{NC} criteria** in five domains: Material Security,
 Human Autonomy, System Resilience, Ethical Integrity and Implementation Viability.
 
-> **Status: version 2.0 in preparation.** This repository holds the v2 working corpus: the scores, the
-> scoring documents, the scoring protocol, the first blind replication and the verification harness.
-> Version 1 (12 systems, 25 criteria) is published on the [NEEC site]({V1}/home), with its
-> [Paper]({V1}/paper) and [Report]({V1}/report). Paper v2.0 and Report v2.0 have not been generated yet:
-> `NEEC_Paper_v1_4.md` and `NEEC_Report_v1_6.md` are the latest v1.x revisions, and their Part I does not
-> yet include eight of the {N} systems.
+> **Status: version 2.0, scores frozen, texts in draft.** The scores are frozen at the `s84` tag.
+> [Paper v2.0](NEEC_Paper_v2_0.md) and Report v2.0 ([front matter](NEEC_Report_v2_0_Front_Matter.md),
+> [Part I](NEEC_Report_v2_0_Part_I.md), [Part II](NEEC_Report_v2_0_Part_II.md)) are drafts awaiting the owner's
+> review. Nothing here has been reviewed by an independent economist. Version 1 (12 systems, 25 criteria) is on the
+> [original site]({V1}/home), with its [Paper]({V1}/paper) and [Report]({V1}/report).
 
 ## How a system is scored
 
 Each criterion is scored 0, 0.5 or 1, and a 0 on any criterion counts as a **structural failure**. The
 adequacy tier depends only on the number of structural failures, not on the total: 0 to 2 failures,
 Potentially Adequate; 3 to 5, Partially Adequate; 6 or more, Structurally Inadequate. A higher total can
-therefore sit in a lower tier: {short(HI['system'])} ({fmt(HI['total'])}/26, {HI['fails']} failures) outscores
-{short(LO['system'])} ({fmt(LO['total'])}/26, {LO['fails']} failures) and sits {WORDS[gap]} tier{'s' if gap > 1 else ''} lower.
+therefore sit in a lower tier: {short(HI['system'])} ({fmt(HI['total'])}/29, {HI['fails']} failures) outscores
+{short(LO['system'])} ({fmt(LO['total'])}/29, {LO['fails']} failure{'' if LO['fails'] == 1 else 's'}) and sits {WORDS[gap]} tier{'s' if gap > 1 else ''} lower.
 
 [`SCORING_PROTOCOL.md`](SCORING_PROTOCOL.md) (version {PROTOCOL_VERSION}{PROTOCOL_STATUS}) states how each
 criterion is scored and what a scoring document must contain. Close calls are recorded rather than
@@ -123,34 +119,25 @@ which direction, and what they would do to the total and the tier.
 
 """ + "\n".join(table) + f"""
 
-Source: [`neec_scores.csv`](neec_scores.csv) (field definitions in
-[`neec_scores_data_dictionary.md`](neec_scores_data_dictionary.md)); the score vectors are in
-[`neec_corpus.json`](neec_corpus.json). Tiers do not depend on weights. How the ranking responds to three
-alternative weighting schemes is computed by Appendix A.4's script,
-[`run_a4_full_rerun_33.py`](run_a4_full_rerun_33.py).
+**First place rests on decisions by one of the authors.** On the readings alone, without those decisions,
+{TOP['system']} stands level for fifth, and Nordic Social Democracy, Market Socialism and Participatory
+Economics share first place. [Paper v2.0](NEEC_Paper_v2_0.md), section 8, gives both standings.
 
-These totals are provisional. A clause-by-clause audit of the scores of 1.0
-([`NEEC_R4_MultiClause_Audit_s35.md`](NEEC_R4_MultiClause_Audit_s35.md), decision D28) found that most of
-those resting on a multi-clause Pass Threshold do not yet show every clause cleared. They are re-estimated
-in a rescoring pass before version 2.0, which can lower totals and ranks but, under that decision, cannot
-change a failure count or a tier. The same pass applies two rules adopted with scoring protocol draft.5
-(decisions D29 and D31: how implementation failures count, and what belongs to a scored mechanism), which
-can turn a 0.5 into a structural failure; the two such cases identified so far, both in Ostrom-Style Commons
-Governance, cannot change its tier, and the pass reports any failure count it changes. The pass now also
-applies the v2.0 criteria ([`NEEC_Criteria_v2_s45.md`](NEEC_Criteria_v2_s45.md)): {NC} criteria, adding
-{', '.join(NEWC[:-1]) + ' and ' + NEWC[-1] if len(NEWC) > 1 else NEWC[0]}, with {N_RESTATED} thresholds restated. Unlike D28, these can change failure counts
-and tiers.
+Source: [`neec_scores_v2.csv`](neec_scores_v2.csv); the score vectors are in
+[`neec_corpus_v2.json`](neec_corpus_v2.json), and every reading and source is in [`evidence/`](evidence). Tiers do not
+depend on weights; [`weighting_s83.py`](weighting_s83.py) tests the ranking under four weighting schemes. A 1.0 needs
+every clause of a criterion's threshold shown by an estimate. Scores change only through a recorded pass applied by
+script. The version 1 scores on 26 criteria are kept in [`neec_scores.csv`](neec_scores.csv).
 
 ## Disclosure
 
 NEEC is written by Duke Johnson and Claude (Anthropic). Duke Johnson designed {TOP['system']}, one of the
-scored systems (four of the five components of his Compassionism framework, scored as one system), and it
-ranks first ({fmt(TOP['total'])}/26); Claude does the scoring and the engineering. The Paper addresses this self-referential concern in its
-Section 10.5. The published protocol, the criterion-by-criterion evidence in the scoring documents, the
-registers of contestable calls, and blind replication by scorers outside the project exist so that any
-score can be checked and contested. The first blind replication (Ostrom-style commons governance) is
-recorded in [`NEEC_OstromCommons_replication_record.md`](NEEC_OstromCommons_replication_record.md); the
-next is planned for {TOP['system']} itself, with a replicator outside the Claude family.
+scored systems, and it ranks first ({fmt(TOP['total'])}/29) on the scores as decided; Claude does the scoring and the
+engineering. The Paper states this conflict of interest before anything else. An outside AI model read every cell
+blind and agreed with 73.5% of the verdicts ([`NEEC_OutsideReview_Result_s82.md`](NEEC_OutsideReview_Result_s82.md));
+Claude adjudicated the disagreements ([`NEEC_Adjudication_s83.md`](NEEC_Adjudication_s83.md)). The first blind
+replication (Ostrom-style commons governance) is recorded in
+[`NEEC_OstromCommons_replication_record.md`](NEEC_OstromCommons_replication_record.md).
 
 ## Reproducing every result
 
@@ -172,12 +159,11 @@ directory because each check copies its inputs by name.
 
 ## What is here
 
-- **Data.** `neec_scores.csv` (totals, domain scores, failures, tiers); `neec_corpus.json` (score vectors);
-  `criteria.json` (the v2.0 criteria, {NC}, with their clauses and anchors; the scores above use the 26 of
-  Paper v1.4 until the rescoring pass is applied), with `criteria_schema.json` and
-  `summary_block_schema.json`.
-- **Canonical scripts.** `neec_weighting_robustness_analysis_v2.py` (the score vectors, weighting schemes
-  and dominance checks) and `neec_scores_csv_builder_v2.py` (which builds the CSV).
+- **Data.** `neec_scores_v2.csv` (totals, domain scores, failures, tiers); `neec_corpus_v2.json` (score vectors);
+  `criteria.json` (the {NC} criteria with their clauses and anchors). `neec_scores.csv` and `neec_corpus.json` hold
+  the version 1 scores on 26 criteria.
+- **Generators.** `apply_owner_s84.py` (the scores), `build_evidence.py`, `build_report_v2.py`, `build_paper_v2.py`
+  and `build_site.py`.
 - **Scoring documents.** Ten systems have full scoring documents, `NEEC_<System>_scoring_scratch.md`; the
   thirteen earlier systems are scored in Paper v1.4 and carried onto the 26-criterion structure by
   `NEEC_Step1c_Retrofit_C1_2ab_C1_5.md`.

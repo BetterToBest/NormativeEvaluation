@@ -1,15 +1,16 @@
 # NEEC: Normative Economic Evaluation Criteria
 
-> NEEC compares economic systems on one fixed set of normative criteria in five domains (Material Security, Human Autonomy, System Resilience, Ethical Integrity, Implementation Viability): the published scores are on 26 criteria, and version 2.0 has 29, whose three new criteria are not yet scored. Each criterion is scored 0, 0.5 or 1; a 0 is a structural failure, and a system's adequacy tier depends only on its number of structural failures (0-2 Potentially Adequate, 3-5 Partially Adequate, 6 or more Structurally Inadequate), not on its total. Version 2.0 is in preparation in this repository, and its current totals are provisional: scores of 1.0 are being re-estimated clause by clause (decision D28), which can lower totals but not tiers, and two further rules applied in the same pass (decisions D29 and D31) can add a structural failure; the scoring protocol (version 2.0-draft.9) states each rule and its known consequences. Version 1 (12 systems, 25 criteria) is published at https://sites.google.com/view/normativeeconomicevaluation/home. Authors: Duke Johnson and Claude (Anthropic). Duke Johnson designed CCO-PTF-CIP-SZH, one of the scored systems; README.md states this disclosure and how the project handles it. License: CC BY 4.0.
+> NEEC compares economic systems on one fixed set of normative criteria in five domains (Material Security, Human Autonomy, System Resilience, Ethical Integrity, Implementation Viability): 23 systems on 29 criteria. Each criterion is scored 0, 0.5 or 1; a 0 is a structural failure, and a system's adequacy tier depends only on its number of structural failures (0-2 Potentially Adequate, 3-5 Partially Adequate, 6 or more Structurally Inadequate), not on its total. The version 2.0 scores are frozen at the s84 tag; the Paper and Report v2.0 are drafts. No independent economist has reviewed NEEC. Version 1 (12 systems, 25 criteria) is published at https://sites.google.com/view/normativeeconomicevaluation/home. Authors: Duke Johnson and Claude (Anthropic). Duke Johnson designed CCO-PTF-PTH-SZH-CIP (formerly CCO-PTF-CIP-SZH), which ranks first at 16.5 of 29 on the scores as decided; on the readings alone, without Duke Johnson's decisions, it totals 14.5 and is level for fifth. Cite both. License: CC BY 4.0.
 
 ## Start here
 
-- [Site](https://bettertobest.github.io/NormativeEvaluation/): the version 2.0 site (findings, systems, criteria, thresholds, method, replication, contributing); it shows no scores until version 2.0's are final, and has its own [llms.txt](https://bettertobest.github.io/NormativeEvaluation/llms.txt)
+- [Site](https://bettertobest.github.io/NormativeEvaluation/): the version 2.0 site (findings, systems, criteria, thresholds, method, replication, contributing), with its own [llms.txt](https://bettertobest.github.io/NormativeEvaluation/llms.txt)
 - [README](https://raw.githubusercontent.com/BetterToBest/NormativeEvaluation/main/README.md): status, current scores, disclosure, how to reproduce every result
-- [Scores (CSV)](https://raw.githubusercontent.com/BetterToBest/NormativeEvaluation/main/neec_scores.csv): one row per system: domain scores, total out of 26, structural failures, adequacy tier
+- [Scores (CSV)](https://raw.githubusercontent.com/BetterToBest/NormativeEvaluation/main/neec_scores_v2.csv): one row per system: domain scores, total out of 29, structural failures, adequacy tier. Version 1 scores on 26 criteria: [neec_scores.csv](https://raw.githubusercontent.com/BetterToBest/NormativeEvaluation/main/neec_scores.csv)
 - [Data dictionary](https://raw.githubusercontent.com/BetterToBest/NormativeEvaluation/main/neec_scores_data_dictionary.md): the CSV's fields
-- [Score vectors (JSON)](https://raw.githubusercontent.com/BetterToBest/NormativeEvaluation/main/neec_corpus.json): every system's 26 criterion scores
-- [Criteria (JSON)](https://raw.githubusercontent.com/BetterToBest/NormativeEvaluation/main/criteria.json): the 29 criteria of version 2.0 and their scoring anchors (the published scores are on 26 of them)
+- [Score vectors (JSON)](https://raw.githubusercontent.com/BetterToBest/NormativeEvaluation/main/neec_corpus_v2.json): every system's 29 criterion scores
+- [Paper v2.0, draft](https://raw.githubusercontent.com/BetterToBest/NormativeEvaluation/main/NEEC_Paper_v2_0.md): the method, the results and both standings
+- [Criteria (JSON)](https://raw.githubusercontent.com/BetterToBest/NormativeEvaluation/main/criteria.json): the 29 criteria of version 2.0 and their scoring anchors
 - [Scoring protocol](https://raw.githubusercontent.com/BetterToBest/NormativeEvaluation/main/SCORING_PROTOCOL.md): how each criterion is scored and what a scoring document must contain; its decision register (section 13) records every methodological decision with its reasons
 
 ## Scoring documents
@@ -35,5 +36,5 @@
 
 ## Optional
 
-- [Paper v1.4](https://raw.githubusercontent.com/BetterToBest/NormativeEvaluation/main/NEEC_Paper_v1_4.md) and [Report v1.6](https://raw.githubusercontent.com/BetterToBest/NormativeEvaluation/main/NEEC_Report_v1_6.md): the latest v1.x revisions (v2.0 in preparation)
+- [Paper v1.4](https://raw.githubusercontent.com/BetterToBest/NormativeEvaluation/main/NEEC_Paper_v1_4.md) and [Report v1.6](https://raw.githubusercontent.com/BetterToBest/NormativeEvaluation/main/NEEC_Report_v1_6.md): the latest v1.x revisions. Drafts of v2.0: [Paper](https://raw.githubusercontent.com/BetterToBest/NormativeEvaluation/main/NEEC_Paper_v2_0.md), [Report Part II](https://raw.githubusercontent.com/BetterToBest/NormativeEvaluation/main/NEEC_Report_v2_0_Part_II.md)
 - [Better To Best Research Hub](https://bettertobest.github.io/research-hub/)

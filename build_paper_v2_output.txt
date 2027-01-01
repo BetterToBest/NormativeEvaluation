@@ -1,0 +1,1 @@
+NEEC_Paper_v2_0.md: 6 generated parts (core, criteria, premises, robustness, standing, withwithout) equal what the script generates

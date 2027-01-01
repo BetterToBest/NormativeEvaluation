@@ -2,7 +2,7 @@
 """
 run_all_checks.py -- NEEC single entry point for reproducibility checks
 =======================================================================
-Version 52 (Session 83). Runs every verification and analysis script on file
+Version 54 (Session 88). Runs every verification and analysis script on file
 and confirms that each still reproduces its captured output BYTE FOR BYTE.
 Three scripts written before Session 20 had no captured output; theirs was
 first captured in Session 20 (verify_ubs, verify_new_systems, step1c_retrofit).
@@ -331,6 +331,8 @@ four states; final_pass.py --selftest also checks Session 84's layer; every disp
 blocks, the evidence reports and the site passes through display_names.py (the entry shown as CCO-PTF-PTH-SZH-CIP);
 build_evidence.py and build_site.py check the regenerated files; build_report_v2.py --check (decision 52.8) checks the
 generated parts of Report v2.0 Part I: 148 checks.
+Version 54 (Session 88) adds build_paper_v2.py --check, the generated parts of Paper v2.0 and the counts its prose quotes;
+build_readme.py now reads the v2 scores: 149 checks.
 
 HOW EACH CHECK RUNS. A check copies exactly the files its script needs into
 a fresh temporary directory (under the names the script expects), runs the
@@ -397,6 +399,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CANON = "neec_weighting_robustness_analysis_v2.py"
@@ -852,10 +855,10 @@ S34_CHECKS = [
          cmd=["python", "run_a4_full_rerun_33.py"],
          files={CANON: S32[CANON], BASELINE: BASELINE, "run_a4_full_rerun_33.py": "run_a4_full_rerun_33.py"},
          stdout="a4_rerun_33_negative_output.txt", stderr=EMPTY, expect_exit=1),
-    dict(name="build_readme.py regenerates README.md from neec_scores.csv and this harness (the landing page "
+    dict(name="build_readme.py regenerates README.md from neec_scores_v2.csv and this harness (the landing page "
               "cannot drift from the data)",
          cmd=["python", "build_readme.py"],
-         files={k: k for k in ("build_readme.py", "neec_scores.csv", "run_all_checks.py", "SCORING_PROTOCOL.md",
+         files={k: k for k in ("build_readme.py", "neec_scores_v2.csv", "run_all_checks.py", "SCORING_PROTOCOL.md",
                                "criteria.json")},
          stdout=None, outputs={"README.md": "README.md"}),
 ]
@@ -1919,6 +1922,15 @@ S84_CHECKS.append(
          files={**{k: v for k, v in S68_CHECKS[0]["files"].items()}, **S84_FILES,
                 **{k: k for k in ("build_report_v2.py", "NEEC_Report_v2_0_Part_I.md", "NEEC_OwnerItems_s84.md")}},
          stdout="build_report_v2_output.txt", stderr=EMPTY))
+S84_CHECKS.append(
+    dict(name="build_paper_v2.py --check: the generated parts of Paper v2.0 (NEEC_Paper_v2_0.md: the premises and core criteria "
+              "from Paper v1.4, the 29 thresholds with the count of each score, the standing, the weighting tests and the "
+              "standing with and without the owner's decisions) equal what the script generates from neec_corpus_v2.json, and "
+              "the cell, criterion and dominance counts its prose quotes hold; the prose is not otherwise checked",
+         cmd=["python", "build_paper_v2.py", "--check"],
+         files={**S84_FILES, **{k: k for k in ("build_paper_v2.py", "weighting_s83.py", "NEEC_Paper_v2_0.md",
+                                               "NEEC_Paper_v1_4.md", "neec_corpus_v2.json", "criteria.json")}},
+         stdout="build_paper_v2_output.txt", stderr=EMPTY))
 for _c in S68_CHECKS:    # build_evidence.py --check shows Session 84's layer and links its record
     _c["files"] = {**_c["files"], **{k: k for k in ("NEEC_OwnerItems_s84.md", "owner_s84.py")}}
 
@@ -1997,8 +2009,9 @@ def main():
     print(f"run_all_checks.py -- {len(CHECKS)} reproducibility checks")
     print("=" * 92)
     tally = {"PASS": 0, "FAIL": 0, "SKIP": 0}
-    for i, chk in enumerate(CHECKS, 1):
-        status, notes = run_check(chk)
+    with ThreadPoolExecutor(os.cpu_count() or 1) as pool:    # each check runs in its own temporary directory
+        results = list(pool.map(run_check, CHECKS))
+    for i, (chk, (status, notes)) in enumerate(zip(CHECKS, results), 1):
         tally[status] += 1
         print(f"\n[{i:2d}] {status}  {chk['name']}")
         for n in notes:
