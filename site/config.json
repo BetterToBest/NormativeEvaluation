@@ -20,7 +20,7 @@
   },
   "scores": {
     "publish": true,
-    "provisional_note": "Version 2.0 scores are frozen at the s84 state. The Report is in draft and the Paper v2.0 is not yet written; some readings are open to challenge (see the Limits and Contribute pages).",
+    "provisional_note": "Version 2.0 scores are frozen at the s84 state. The Paper and the Report v2.0 are drafts under review; some readings are open to challenge (see the Limits and Contribute pages).",
     "release": "2.0",
     "corpus": "neec_corpus_v2.json",
     "csv": "neec_scores_v2.csv",

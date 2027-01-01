@@ -1,10 +1,20 @@
 # NEEC state
 
-> **Ledger (Dec 18, 2026):** the project ledger was rebuilt with open work only: https://claude.ai/artifact/WzeHQJWsPmY1yksiwPkvHF, project `neec`. Earlier mentions of ledger F1hceP6XEfPQ1pf6Sw1Ki8 below are history; its export is in BetterToBest/research-update `archive/ledger-2026-12-18/`. NEEC is paused until the Hub hand back.
+> **Ledger (Dec 18, 2026):** the project ledger was rebuilt with open work only: https://claude.ai/artifact/WzeHQJWsPmY1yksiwPkvHF, project `neec`. Earlier mentions of ledger F1hceP6XEfPQ1pf6Sw1Ki8 below are history; its export is in BetterToBest/research-update `archive/ledger-2026-12-18/`. NEEC's version 2.0 is finished except for the owner's review; only version 2.1 waits on the Hub hand back.
 
 
-**Next session (88, S42 the Paper's disclosures): Opus 5.5 at high**, when the owner lifts the CCO and OEIAS hold; v2.1 with OEIAS after it.
-Reason: judgment prose. Nothing else in the plan remains except the owner's review of the Report drafts. Send `Continue NEEC.`
+**Next session (89): apply the owner's review of the Paper and Report drafts, and C3.2 once the held-rent study is in (Opus 5.5 at high if the edits are judgment prose; otherwise Sonnet 5.5), then S49, the final PDFs.**
+Reason: version 2.0 waits only on the owner's review. Version 2.1 (OEIAS, then Claude's system) waits on the Hub hand back (ledger hub S8).
+
+**Session 88 (2027-01-01) did S42.** The owner lifted the CCO and OEIAS hold (figures from unreviewed Hub papers stay out). Paper v2.0 drafted (`NEEC_Paper_v2_0.md`, tables by
+`build_paper_v2.py`); Part II's hand-quoted figures checked and five corrected; README, `llms.txt`, `CITATION.cff` and the site moved to the v2 scores and drafts. No score changed; 149 checks.
+
+**Waiting on a study, then the owner: CCO-PTF-PTH-SZH-CIP's C3.2, clause 2.** (Owner, 2027-01-01: check the studies since November 15 and the one about to run before adjusting any figure.) Cleared on the framework paper's 3.2% (outside inflation 8%), which the Hub withdrew on 2026-11-15 (research-hub 4ab0821). Nothing
+else shows the clause. Studies checked: the held-prices and lagging-pay studies (compassionism-simulation `data/studies/held-means.json`, `lag-means.json`) ran 8% outside inflation; in all 60 design
+rows prices rose 8.1% to 8.5% a year over the first 20 years (from `plv_19`), 8.0% without the design. The model passes outside inflation through in full, and held prices cover at most about 7% of a
+budget. **Read the held-rent study (being prepared Jan 1, 2027) at 8% first**, especially what households pay after held prices, then put the choice to the owner: 0.5 (total 16.0, first alone by 0.5, first
+alone in 26 of 29 drops) or 1.0 kept. Arithmetic only: about 38% of the basket must be held flat for 5% in the first year, about 54% to average 5% over 19 years. Apply by a generator layer after
+`owner_s84.py`; then revise the Paper (abstract, conflict section, 7, 8), Part II, README and Limits, which name 16.5.
 
 **Session 87 did S43 and S49:** I13's template fields filled by generator (`pass_common.fill_template_fields`), the site's notice reworded
 (not removed; the Paper is unwritten), a draft Report PDF made (not committed).
@@ -820,6 +830,8 @@ checkpoints, W5 evidence cache (to build), W6 consequence triage (built), W7 Rep
 at `5a7a7b1` for v2.0, W9 landing by pull request, W10 chat path.
 
 ## Awaiting the owner
+
+Session 88 added: the answer on C3.2 (top of this file; ledger I4) and the review of Paper v2.0 with the Report drafts (ledger I3).
 
 Session 84 added: **ledger I13** (three Nordic Social Democracy readings carry unfilled template fields; fixed by generator
 in S43, nothing for the owner to decide) and **S73** (the Report's front matter and Part II, a step the plan lacked); it

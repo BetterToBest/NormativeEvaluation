@@ -1,5 +1,5 @@
 ============================================================================================
-run_all_checks.py -- 148 reproducibility checks
+run_all_checks.py -- 149 reproducibility checks
 ============================================================================================
 
 [ 1] PASS  insert_session33.py writes both canonical scripts from their Session 32 snapshots (decision D26)
@@ -272,8 +272,8 @@ run_all_checks.py -- 148 reproducibility checks
           stdout == a4_rerun_33_negative_output.txt (md5 0fe43a7e)
           stderr == (empty) (md5 d41d8cd9)
 
-[74] PASS  build_readme.py regenerates README.md from neec_scores.csv and this harness (the landing page cannot drift from the data)
-          README.md == README.md (md5 a924088c)
+[74] PASS  build_readme.py regenerates README.md from neec_scores_v2.csv and this harness (the landing page cannot drift from the data)
+          README.md == README.md (md5 dbb8fc06)
 
 [75] PASS  r4_audit_s35.py (revision R4: every corpus 1.0 on a multi-clause Pass Threshold, audited clause by clause; decision D28 and its bound; the record's tables; changes no file) [Session 35 state]
           stdout == r4_audit_s35_output.txt (md5 d110a899)
@@ -586,7 +586,11 @@ run_all_checks.py -- 148 reproducibility checks
           stdout == build_report_v2_output.txt (md5 ad376dc4)
           stderr == (empty) (md5 d41d8cd9)
 
+[149] PASS  build_paper_v2.py --check: the generated parts of Paper v2.0 (NEEC_Paper_v2_0.md: the premises and core criteria from Paper v1.4, the 29 thresholds with the count of each score, the standing, the weighting tests and the standing with and without the owner's decisions) equal what the script generates from neec_corpus_v2.json, and the cell, criterion and dominance counts its prose quotes hold; the prose is not otherwise checked
+          stdout == build_paper_v2_output.txt (md5 b0ed6318)
+          stderr == (empty) (md5 d41d8cd9)
+
 ============================================================================================
-SUMMARY: 148 passed, 0 failed, 0 skipped (of 148).
+SUMMARY: 149 passed, 0 failed, 0 skipped (of 149).
 Not covered here: the realjs scripts' fidelity to index.html (the Compassionism
 Simulation source, which is not in this directory), and the Report and Paper prose.

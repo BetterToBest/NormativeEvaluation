@@ -1,6 +1,6 @@
 # NEEC Report v2.0: front matter
 
-> **Draft (Session 85, ledger S73).** Written by Claude (Anthropic) from the settled `s84` state; not yet reviewed by the owner or by an independent economist.
+> **Draft (Session 86, ledger S73).** Written by Claude (Anthropic) from the settled `s84` state; not yet reviewed by the owner or by an independent economist.
 
 ## Title and authorship
 NEEC Report v2.0: Normative Economic Evaluation Criteria applied to 23 economic systems on 29 criteria. Duke Johnson (the owner, who wrote the framework's concepts and decided the questions reserved to him) and Claude (Anthropic), 2026. The scoring, the readings and the adjudication were done by Claude in working sessions; every session's record is in the repository (`NEEC_Project_Handoff_<n>.md`, `STATE.md`).
@@ -15,7 +15,7 @@ NEEC Report v2.0: Normative Economic Evaluation Criteria applied to 23 economic 
 The scores are those of the `s84` tag. They freeze there and change only through the push-back route: a recorded pass applied by a generator, never by hand. No score in this Report was set by hand.
 
 ## Disclosures
-1. **Conflict of interest.** One scored entry, CCO-PTF-PTH-SZH-CIP, was designed by Duke Johnson, one of the Report's two authors. Part II reports the standing with and without the owner's decisions on that entry, and the Paper (v2.0, in preparation) is to state the same in its body.
+1. **Conflict of interest.** One scored entry, CCO-PTF-PTH-SZH-CIP, was designed by Duke Johnson, one of the Report's two authors. Part II reports the standing with and without the owner's decisions on that entry, and the Paper (`NEEC_Paper_v2_0.md`, draft) states the same before its introduction and in its section 8.
 2. **Who read the evidence.** The scores are readings by an AI model of cited documents. They were checked by a second, blind reading, and by one outside model reader run once; every disagreement was adjudicated on the sources by one written rule, by the same family of model that made the scores. No independent economist has reviewed the model.
 3. **Limits.** The Limits page of the site lists the close calls, the class questions and the evidence that was out of reach. Part II repeats only what a reader needs to interpret the standing.
 

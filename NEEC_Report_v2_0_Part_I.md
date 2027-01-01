@@ -3720,7 +3720,7 @@ enterprises, and no regulatory agency existed until 1988). Nordic Social Democra
 to 0.99 against the bar of 0.77) and the second is not shown: the law in force makes polluters liable, but no claim decided
 and paid within the window is named for any of the four. Every other entry scores 0.5: none shows all three clauses.
 
-**A correction made in Session 86.** Three of Nordic Social Democracy's readings (C4.3 and C4.4 here, C5.4 in Domain 5) had carried unfilled template fields ("{LAST}", "{RATIO}" and others) from the pass's scripts of Sessions 48 to 50. The scripts' own computed figures now fill them wherever the readings are used, so the scorecards below and `evidence/nsd.md` show the figures. The statuses and the scores were unaffected (ledger I13).
+**A correction made in Session 87.** Three of Nordic Social Democracy's readings (C4.3 and C4.4 here, C5.4 in Domain 5) had carried unfilled template fields ("{LAST}", "{RATIO}" and others) from the pass's scripts of Sessions 48 to 50. The scripts' own computed figures now fill them wherever the readings are used, so the scorecards below and `evidence/nsd.md` show the figures. The statuses and the scores were unaffected (ledger I13).
 
 <!-- generated:D4 -->
 ### C4.1 Intergenerational Justice

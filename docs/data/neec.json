@@ -686,12 +686,12 @@
    "decisions": [
     "45.1"
    ],
-   "effect": "Not computed yet. The proportional tiers are part of the stage that applies the rescoring pass.",
+   "effect": "None on 29 criteria: proportional cut-offs would fall at 2.2 and 5.6 failures, which in whole numbers puts every entry in the same tier.",
    "id": "tier-bands",
    "interactive": null,
    "status": "The owner's decision (45.1).",
    "title": "Should the tier bands grow with the number of criteria?",
-   "why": "The owner kept the integer bands and asked that the choice be disclosed; Paper v2.0's Appendix A.4 reports the proportional alternative."
+   "why": "The owner kept the integer bands and asked that the choice be disclosed; Paper v2.0, section 6.3, reports the proportional alternative."
   }
  ],
  "release": "2.0",
