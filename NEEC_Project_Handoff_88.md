@@ -1,6 +1,6 @@
 # NEEC Project Handoff 88
 
-**Next session (89): apply the owner's review of the drafts and the answer on C3.2 (Opus 5.5 at high; Sonnet 5.5 if only mechanical), then S49, the final PDFs.** Reason: version 2.0 waits only on the owner.
+**Next session (89): apply the owner's review of the drafts, and C3.2 once the held-rent study is in (Opus 5.5 at high; Sonnet 5.5 if only mechanical), then S49, the final PDFs.** Reason: version 2.0 waits only on the owner.
 
 ## 1. What changed (Session 88, 2027-01-01)
 - **The hold is lifted.** The owner opened CCO and OEIAS work again, leaving out figures from Hub papers not yet reviewed and noting that one more simulation study (held prices, with rent) is being set up.
@@ -11,11 +11,11 @@
 - `run_all_checks.py` runs its checks in parallel, with the same output: 149 of 149 pass.
 
 ## 2. Decisions
-88.1 (record): hold lifted by the owner. 88.2 (optional): Paper v2.0 is a new short paper; v1.4 stays as the record. 88.3 (correction): Part II's five statements. 88.4 (record): C3.2 put to the owner, not applied. 88.5 (optional, tooling): `build_paper_v2.py`, harness v54, parallel checks. 88.6 (correction): README, `llms.txt`, `CITATION.cff` and Limits.
+88.1 (record): hold lifted by the owner. 88.2 (optional): Paper v2.0 is a new short paper; v1.4 stays as the record. 88.3 (correction): Part II's five statements. 88.4 (record): C3.2 put to the owner, who asked that the later studies, including the held-rent study about to run, be checked before any figure changes; those since November 15 do not supply the evidence (`STATE.md`, top); the score is unchanged. 88.5 (optional, tooling): `build_paper_v2.py`, harness v54, parallel checks. 88.6 (correction): README, `llms.txt`, `CITATION.cff` and Limits.
 
 ## 3. Next session: start here
 1. `python3 run_all_checks.py > /tmp/out.txt; cmp /tmp/out.txt run_all_checks_output.txt`.
-2. If the owner answered C3.2, apply it by generator and revise the texts `STATE.md` names.
+2. If the held-rent study has reported, read its 8% rows for C3.2 clause 2 and put the choice to the owner (`STATE.md`, top). Change the cell only on the owner's answer.
 3. Apply the owner's edits to the Paper and Report; remove the draft notes and the site's `provisional_note`; point `site/config.json` at `NEEC_Paper_v2_0.md`; build the PDFs (S49).
 4. Version 2.1 waits on ledger hub S8 (the Hub papers and the release OEIAS is read on).
 
